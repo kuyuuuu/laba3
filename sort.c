@@ -190,7 +190,7 @@ int sort_by_hoare(Queue *queue)
 
     if (greater.BegQ != NULL)
     {
-        queue->EndQ = greater.BegQ;
+        queue->EndQ = greater.EndQ;
     }
     else
     {
