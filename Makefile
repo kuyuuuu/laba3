@@ -5,8 +5,8 @@ OBJECTS = main.o queue.o sort.o input.o file.o
 
 all: $(TARGET)
 
-$(TARGET): $(OBJECTS)
-	gcc -o $(TARGET) $(OBJECTS)
+clean:
+	-del /Q $(TARGET) *.o
 
 main.o: main.c queue.h sort.h input.h file.h
 	gcc -c -o main.o main.c
@@ -23,5 +23,5 @@ input.o: input.c input.h
 file.o: file.c file.h queue.h
 	gcc -c -o file.o file.c
 
-clean:
-	-del /Q $(TARGET) *.o
+$(TARGET): $(OBJECTS)
+	gcc -o $(TARGET) $(OBJECTS)
