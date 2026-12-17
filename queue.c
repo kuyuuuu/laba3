@@ -96,8 +96,7 @@ void print_queue(Queue *queue)
 {
     if (is_queue_empty(queue))
     {
-        printf("Queue is empty right now.");
-        printf("\n\n");
+        printf("Queue is empty right now.\n\n");
         return;
     }
 
@@ -133,4 +132,30 @@ void clear_queue(Queue *queue)
 
     queue->BegQ = NULL;
     queue->EndQ = NULL;
+}
+
+
+int edit_queue_elem(Queue *queue, int index, int new_value)
+{
+    if (is_queue_empty(queue) || index < 1)
+    {
+        return 0;
+    }
+
+    Elem *current_elem = queue->BegQ;
+    int current_index = 1;
+
+    while (current_elem != NULL)
+    {
+        if (current_index == index)
+        {
+            current_elem->inf = new_value;
+            return 1;
+        }
+
+        current_elem = current_elem->link;
+        current_index = current_index + 1;
+    }
+
+    return 0;
 }
