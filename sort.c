@@ -1,4 +1,4 @@
-#include <stddef.h> // чтобы код не ругался на null и при этом не пришлось тащить stdlib, у меня память как у рыбы
+#include <stddef.h> // чтобы код не ругался на null и при этом не пришлось тащить stdlib
 #include "sort.h"
 #include "queue.h"
 
@@ -22,21 +22,21 @@ int sort_by_selection(Queue *queue)
     while (unsorted_head != NULL)
     {
         Elem *min_elem = unsorted_head;
-        Elem *min_prev_elem = NULL;
+        Elem *min_previous_elem = NULL;
 
-        Elem *curr_elem = unsorted_head->link;
-        Elem *prev_elem = unsorted_head;
+        Elem *current_elem = unsorted_head->link;
+        Elem *previous_elem = unsorted_head;
 
-        while (curr_elem != NULL)
+        while (current_elem != NULL)
         {
-            if (curr_elem->inf < min_elem->inf)
+            if (current_elem->inf < min_elem->inf)
             {
-                min_elem = curr_elem;
-                min_prev_elem = prev_elem;
+                min_elem = current_elem;
+                min_previous_elem = previous_elem;
             }
 
-            prev_elem = curr_elem;
-            curr_elem = curr_elem->link;
+            previous_elem = current_elem;
+            current_elem = current_elem->link;
         }
 
         if (min_elem == unsorted_head)
@@ -45,7 +45,7 @@ int sort_by_selection(Queue *queue)
         }
         else
         {
-            min_prev_elem->link = min_elem->link;
+            min_previous_elem->link = min_elem->link;
         }
 
         min_elem->link = NULL;
@@ -81,15 +81,15 @@ static int choose_pivot(Queue *queue) // медиана из трех
     }
 
     int first = queue->BegQ->inf;
-    int mid = slow->inf;
+    int middle = slow->inf;
     int last = queue->EndQ->inf;
 
-    if (((first <= mid) && (mid <= last)) || ((first >= mid) && (mid >= last)))
+    if (((first <= middle) && (middle <= last)) || ((first >= middle) && (middle >= last)))
     {
-        return mid;
+        return middle;
     }
 
-    if (((mid <= first) && (first <= last)) || ((mid >= first) && (first >= last)))
+    if (((middle <= first) && (first <= last)) || ((middle >= first) && (first >= last)))
     {
         return first;
     }
@@ -109,18 +109,18 @@ static void split_by_pivot(Queue *queue, int pivot, Queue *less, Queue *equal, Q
     greater->BegQ = NULL;
     greater->EndQ = NULL;
 
-    Elem *curr_elem = queue->BegQ;
+    Elem *current_elem = queue->BegQ;
 
-    while (curr_elem != NULL)
+    while (current_elem != NULL)
     {
-        Elem *next_elem = curr_elem->link;
+        Elem *next_elem = current_elem->link;
         Queue *target;
 
-        if (curr_elem->inf < pivot)
+        if (current_elem->inf < pivot)
         {
             target = less;
         }
-        else if (curr_elem->inf > pivot)
+        else if (current_elem->inf > pivot)
         {
             target = greater;
         }
@@ -129,19 +129,19 @@ static void split_by_pivot(Queue *queue, int pivot, Queue *less, Queue *equal, Q
             target = equal;
         }
 
-        curr_elem->link = NULL;
+        current_elem->link = NULL;
 
         if (target->BegQ == NULL)
         {
-            target->BegQ = curr_elem;
+            target->BegQ = current_elem;
         }
         else
         {
-            target->EndQ->link = curr_elem;
+            target->EndQ->link = current_elem;
         }
 
-        target->EndQ = curr_elem;
-        curr_elem = next_elem;
+        target->EndQ = current_elem;
+        current_elem = next_elem;
     }
 
     queue->BegQ = NULL;
