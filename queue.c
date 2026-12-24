@@ -8,8 +8,8 @@ void init_queue(Queue *queue)
     {
         return;
     }
-    queue->BegQ = NULL;
-    queue->EndQ = NULL;
+    queue->beg = NULL;
+    queue->end = NULL;
 }
 
 
@@ -20,7 +20,7 @@ int is_queue_empty(Queue *queue)
         return 1;
     }
 
-    if (queue->BegQ == NULL)
+    if (queue->beg == NULL)
     {
         return 1;
     }
@@ -46,15 +46,15 @@ int add_to_queue(Queue *queue, int value)
     new_elem->inf = value;
     new_elem->link = NULL;
 
-    if (queue->BegQ == NULL)
+    if (queue->beg == NULL)
     {
-        queue->BegQ = new_elem;
-        queue->EndQ = new_elem;
+        queue->beg = new_elem;
+        queue->end = new_elem;
     }
     else
     {
-        queue->EndQ->link = new_elem;
-        queue->EndQ = new_elem;
+        queue->end->link = new_elem;
+        queue->end = new_elem;
     }
 
     return 1;
@@ -68,21 +68,21 @@ int remove_from_queue(Queue *queue, int *out_value)
         return 0;
     }
 
-    Elem *removed_elem = queue->BegQ;
+    Elem *removed_elem = queue->beg;
 
     if (out_value != NULL)
     {
         *out_value = removed_elem->inf;
     }
 
-    if (queue->BegQ == queue->EndQ)
+    if (queue->beg == queue->end)
     {
-        queue->BegQ = NULL;
-        queue->EndQ = NULL;
+        queue->beg = NULL;
+        queue->end = NULL;
     }
     else
     {
-        queue->BegQ = removed_elem->link;
+        queue->beg = removed_elem->link;
     }
 
     free(removed_elem);
@@ -98,7 +98,7 @@ void clear_queue(Queue *queue)
         return;
     }
 
-    Elem *current_elem = queue->BegQ;
+    Elem *current_elem = queue->beg;
 
     while (current_elem != NULL)
     {
@@ -107,6 +107,6 @@ void clear_queue(Queue *queue)
         current_elem = next_elem;
     }
 
-    queue->BegQ = NULL;
-    queue->EndQ = NULL;
+    queue->beg = NULL;
+    queue->end = NULL;
 }

@@ -7,8 +7,8 @@ typedef struct Elem {
 } Elem;
 
 typedef struct Queue {
-    Elem *BegQ;
-    Elem *EndQ;
+    Elem *beg;
+    Elem *end;
 } Queue;
 
 void init_queue(Queue *queue);
