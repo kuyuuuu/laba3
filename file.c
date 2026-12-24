@@ -84,16 +84,51 @@ int save_queue_to_file(char *filename, Queue *queue, char *label, int should_app
     }
 
     fprintf(file, "%s:", label);
-    Elem *current_elem = queue->BegQ;
 
-    while (current_elem != NULL)
+    Queue temporary_queue;
+    init_queue(&temporary_queue);
+
+    int value = 0;
+
+    while (!is_queue_empty(queue))
     {
-        fprintf(file, " %d", current_elem->inf);
-        current_elem = current_elem->link;
+        remove_from_queue(queue, &value);
+
+        fprintf(file, " %d", value);
+
+        if (!add_to_queue(&temporary_queue, value))
+        {
+            clear_queue(&temporary_queue);
+            fclose(file);
+            return 0; // здесь теряются все элементы до проблемного и сам проблемный элемент 
+        }
+    }
+
+    while (!is_queue_empty(&temporary_queue))
+    {
+        remove_from_queue(&temporary_queue, &value); // тут ошибки не может быть из-за условия цикла
+
+        if (!add_to_queue(queue, value))
+        {
+            clear_queue(&temporary_queue);
+            fclose(file);
+            return 0; // здесь теряются все элементы после проблемного и сам проблемный элемент 
+        }
     }
 
     fprintf(file, "\n");
-    fclose(file);
+    clear_queue(&temporary_queue);
+
+    if (ferror(file))
+    {
+        fclose(file);
+        return 0;
+    }
+
+    if (fclose(file) == EOF)
+    {
+        return 0;
+    }
 
     return 1;
 }
