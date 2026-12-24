@@ -1,49 +1,62 @@
 #include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 #include "file.h"
 #include "queue.h"
+#include "input.h"
 
 
-static int read_queue_line(FILE *file, Queue *queue, int has_label)
+static int read_queue_line(FILE *file, Queue *queue, int has_label) // 1 - успешно, 0 - ошибка
 {
-    int ch;
+    if (queue == NULL)
+    {
+        return 0;
+    }
 
+    char *line = read_dynamic_line(file, NULL);
+
+    if (line == NULL)
+    {
+        return 0;
+    }
+
+    char *position = line;
     if (has_label)
     {
-        do
+        position = strchr(line, ':');
+        if (position == NULL)
         {
-            ch = fgetc(file);
-        } while (ch != ':' && ch != '\n' && ch != EOF);
-
-        if (ch != ':')
-        {
+            free(line);
             return 0;
         }
+        position = position + 1;
     }
 
-    ch = fgetc(file);
-    while (ch != '\n' && ch != EOF)
+    size_t size = 0;
+    int status = 0;
+    int *array = parse_int_array(position, &size, &status);
+    free(line);
+
+    if (array == NULL)
     {
-        if (ch == ' ' || ch == '\t' || ch == '\r')
+        if (status == 0)
         {
-            ch = fgetc(file);
-            continue;
+            return 1;
         }
 
-        ungetc(ch, file);
-        int value;
-
-        if (fscanf(file, "%d", &value) != 1)
-        {
-            return 0;
-        }
-
-        if (!add_to_queue(queue, value))
-        {
-            return 0;
-        }
-
-        ch = fgetc(file);
+        return 0;
     }
+
+    for (size_t i = 0; i < size; i++)
+    {
+        if (!add_to_queue(queue, *(array + i)))
+        {
+            free(array);
+            return 0;
+        }
+    }
+
+    free(array);
 
     return 1;
 }
