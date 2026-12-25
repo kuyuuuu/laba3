@@ -6,7 +6,7 @@ OBJECTS1 = test_run.o queue.o sort.o input.o file.o
 
 .PHONY: all clean
 
-all: $(TARGET)
+all: $(TARGET) $(TARGET1)
 
 clean:
 	-del /Q $(TARGET) $(TARGET1) *.o
