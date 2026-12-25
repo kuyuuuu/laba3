@@ -14,7 +14,7 @@ main.o: main.c queue.h sort.h input.h file.h queue_utils.h
 queue.o: queue.c queue.h
 	gcc -c -o queue.o queue.c
 
-queue_utils.o: queue_utils.c queue_utils.h
+queue_utils.o: queue_utils.c queue_utils.h queue.h
 	gcc -c -o queue_utils.o queue_utils.c
 
 sort.o: sort.c sort.h queue.h
