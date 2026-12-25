@@ -137,7 +137,7 @@ static int ask_queue(Queue *queue) // 1 - успешно, 0 - EOF, -1 - ошиб
 
         if (status == 1)
         {
-            printf("Enter a series of whole numbers, not fractions or other symbols. They must be no less than %d and no greater than %d.\n\n", INT_MIN, INT_MAX);
+            printf("\nEnter a series of whole numbers, not fractions or other symbols. They must be no less than %d and no greater than %d.\n\n", INT_MIN, INT_MAX);
         }
         else if (size == 0)
         {
@@ -169,7 +169,7 @@ static int ask_edit_queue(Queue *queue) // 1 - успешно, 0 - EOF, -1 - о�
 
     while (number == 1)
     {
-        printf("Do you want to change any element?\n"
+        printf("\nDo you want to change any element?\n"
             "1 - yes.\n"
             "2 - no.\n");
 
@@ -186,7 +186,7 @@ static int ask_edit_queue(Queue *queue) // 1 - успешно, 0 - EOF, -1 - о�
 
             while (status == 0)
             {
-                printf("Enter the index of the element to be modified. The count starts from 1.\n");
+                printf("\nEnter the index of the element to be modified. The count starts from 1.\n");
 
                 int index = -1;
                 status = ask_one_option(&index);
@@ -196,7 +196,7 @@ static int ask_edit_queue(Queue *queue) // 1 - успешно, 0 - EOF, -1 - о�
                     return status;
                 }
 
-                printf("Enter a new value for the item being modified.\n");
+                printf("\nEnter a new value for the item being modified.\n");
 
                 int value = 0;
                 status = ask_one_option(&value);
@@ -238,7 +238,7 @@ static int ask_edit_queue(Queue *queue) // 1 - успешно, 0 - EOF, -1 - о�
 
 static int ask_and_sort(Queue *queue) // 1 - успешно, 0 - EOF, -1 - ошибка
 {
-    printf("Select sorting:\n"
+    printf("\nSelect sorting:\n"
         "1 - direct selection sorting.\n"
         "2 - quicksort (Hoare).\n");
 
@@ -279,7 +279,7 @@ int main(int argc, char *argv[])
 
         do
         {
-            printf("If you want to enter a series of numbers, enter 1.\n"
+            printf("\nIf you want to enter a series of numbers, enter 1.\n"
                 "If you want to exit the program, enter 0.\n");
             
             int status = 0;
@@ -299,7 +299,7 @@ int main(int argc, char *argv[])
             }
 
 
-            printf("Please enter a series of whole numbers separated by spaces.\n");
+            printf("\nPlease enter a series of whole numbers separated by spaces.\n");
 
             Queue queue;
             init_queue(&queue);
@@ -351,7 +351,7 @@ int main(int argc, char *argv[])
             }
 
 
-            printf("Sorted queue: ");
+            printf("\nSorted queue: ");
             status = print_queue(&queue);
             clear_queue(&queue);
 
