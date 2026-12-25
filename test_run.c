@@ -17,7 +17,7 @@ int main(int argc, char *argv[])
 
         if (status == 0)
         {
-            printf("An error has occurred.\n\n");
+            printf("First load error.\n\n");
             return 1;
         }
 
@@ -29,7 +29,7 @@ int main(int argc, char *argv[])
 
         if (status == 0)
         {
-            printf("An error has occurred.\n\n");
+            printf("Selection sort error.\n\n");
             clear_queue(&queue);
             return 1;
         }
@@ -41,7 +41,7 @@ int main(int argc, char *argv[])
 
         if (status == 0)
         {
-            printf("An error has occurred.\n\n");
+            printf("Second load error.\n\n");
             clear_queue(&queue);
             return 1;
         }
@@ -54,7 +54,7 @@ int main(int argc, char *argv[])
 
         if (status == 0)
         {
-            printf("An error has occurred.\n\n");
+            printf("Hoare sort error.\n\n");
             clear_queue(&queue);
             return 1;
         }

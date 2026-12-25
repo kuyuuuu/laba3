@@ -1,4 +1,4 @@
-#include <stddef.h> // чтобы код не ругался на null и при этом не пришлось тащить stdlib
+#include <stddef.h> // чтобы код не ругался на null и size_t и при этом не пришлось тащить stdlib
 #include "sort.h"
 #include "queue.h"
 
