@@ -1,12 +1,15 @@
 TARGET = laba3.exe
 OBJECTS = main.o queue.o sort.o input.o file.o queue_utils.o
 
+TARGET1 = test_run.exe
+OBJECTS1 = test_run.o queue.o sort.o input.o file.o
+
 .PHONY: all clean
 
 all: $(TARGET)
 
 clean:
-	-del /Q $(TARGET) *.o
+	-del /Q $(TARGET) $(TARGET1) *.o
 
 main.o: main.c queue.h sort.h input.h file.h queue_utils.h
 	gcc -c -o main.o main.c
@@ -26,5 +29,11 @@ input.o: input.c input.h
 file.o: file.c file.h queue.h input.h
 	gcc -c -o file.o file.c
 
+test_run.o: test_run.c queue.h file.h sort.h
+	gcc -c -o test_run.o test_run.c
+
 $(TARGET): $(OBJECTS)
 	gcc -o $(TARGET) $(OBJECTS)
+
+$(TARGET1): $(OBJECTS1)
+	gcc -o $(TARGET1) $(OBJECTS1)
