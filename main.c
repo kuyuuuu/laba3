@@ -411,7 +411,7 @@ int main(int argc, char *argv[])
                     return 1;
                 }
 
-                printf("Original: ");
+                printf("\nOriginal: ");
                 status = print_queue(&queue);
                 clear_queue(&queue);
 
@@ -440,7 +440,7 @@ int main(int argc, char *argv[])
                     return 1;
                 }
 
-                printf("Original: ");
+                printf("\nOriginal: ");
                 status = print_queue(&original_queue);
                 clear_queue(&original_queue);
 
