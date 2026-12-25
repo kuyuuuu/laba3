@@ -79,6 +79,7 @@ static int ask_two_options(int first, int second, int *out_value) // 1 - усп�
     return 1;
 }
 
+
 static int get_queue_from_array(int *array, size_t size, Queue *queue) // 1 - успешно, 0 - ошибка
 {
     int status = 0;
@@ -95,6 +96,7 @@ static int get_queue_from_array(int *array, size_t size, Queue *queue) // 1 - у
 
     return 1;
 }
+
 
 static int ask_queue(Queue *queue) // 1 - успешно, 0 - EOF, -1 - ошибка
 {
@@ -156,6 +158,113 @@ static int ask_queue(Queue *queue) // 1 - успешно, 0 - EOF, -1 - ошиб
 }
 
 
+static int ask_edit_queue(Queue *queue) // 1 - успешно, 0 - EOF, -1 - ошибка
+{
+    int number = 1;
+    int status = 0;
+
+    while (number == 1)
+    {
+        printf("Do you want to change any element?\n"
+            "1 - yes.\n"
+            "2 - no.\n");
+
+        status = ask_two_options(1, 2, &number);
+
+        if (status <= 0)
+        {
+            return status;
+        }
+
+        if (number == 1)
+        {
+            status = 0;
+
+            while (status == 0)
+            {
+                printf("Enter the index of the element to be modified. The count starts from 1.\n");
+
+                int index = -1;
+                status = ask_one_option(&index);
+
+                if (status <= 0)
+                {
+                    return status;
+                }
+
+                printf("Enter a new value for the item being modified.\n");
+
+                int value = 0;
+                status = ask_one_option(&value);
+
+                if (status <= 0)
+                {
+                    return status;
+                }
+
+                status = edit_queue_elem(queue, index, value);
+
+                if (status == -1)
+                {
+                    printf("An error has occurred.\n\n");
+                    return -1;
+                }
+                else if (status == 0)
+                {
+                    printf("Enter a valid index.\n\n");
+                }
+
+                // ПРОВЕРКИ НА 1 СПЕЦИАЛЬНО НЕТ ПОТОМУ ЧТО ВЫШЕ УЖЕ ОТРЕЗАЕТСЯ ПУСТАЯ ОЧЕРЕДЬ (не дает ее ввести) 
+            }
+
+            printf("New queue: ");
+            status = print_queue(queue);
+
+            if (status == 0)
+            {
+                printf("An error has occurred.\n\n");
+                return -1;
+            }
+        }
+    }
+
+    return 1;
+}
+
+
+static int ask_and_sort(Queue *queue) // 1 - успешно, 0 - EOF, -1 - ошибка
+{
+    printf("Select sorting:\n"
+        "1 - direct selection sorting.\n"
+        "2 - quicksort (Hoare).\n");
+
+    int number = 0;
+    int status = ask_two_options(1, 2, &number);
+
+    if (status <= 0)
+    {
+        return status;
+    }
+
+    if (number == 1)
+    {
+        status = sort_by_selection(queue);
+    }
+    else
+    {
+        status = sort_by_hoare(queue);
+    }
+
+    if (status == 0)
+    {
+        printf("An error has occurred.\n\n");
+        return -1;
+    }
+
+    return 1;
+}
+
+
 
 int main()
 {
@@ -171,13 +280,9 @@ int main()
         
         status = ask_two_options(0, 1, &number);
 
-        if (status == -1)
+        if (status <= 0)
         {
-            return 1;
-        }
-        else if (status == 0)
-        {
-            return 0;
+            return (status < 0);
         }
 
         if (number == 0)
@@ -194,136 +299,28 @@ int main()
 
         status = ask_queue(&queue);
 
-        if (status == -1)
+        if (status <= 0)
         {
             clear_queue(&queue);
-            return 1;
-        }
-        else if (status == 0)
-        { 
-            clear_queue(&queue);
-            return 0;
+            return (status < 0);
         }
 
 
-        number = 1;
+        status = ask_edit_queue(&queue);
 
-        while (number == 1)
-        {
-            printf("Do you want to change any element?\n"
-                "1 - yes.\n"
-                "2 - no.\n");
-
-            status = ask_two_options(1, 2, &number);
-
-            if (status == -1)
-            {
-                clear_queue(&queue);
-                return 1;
-            }
-            else if (status == 0)
-            {
-                clear_queue(&queue);
-                return 0;
-            }
-
-            if (number == 1)
-            {
-                status = 0;
-
-                while (status == 0)
-                {
-                    printf("Enter the index of the element to be modified. The count starts from 1.\n");
-
-                    int index = -1;
-                    status = ask_one_option(&index);
-                    if (status == -1)
-                    {
-                        clear_queue(&queue);
-                        return 1;
-                    }
-                    else if (status == 0)
-                    {
-                        clear_queue(&queue);
-                        return 0;
-                    }
-
-                    printf("Enter a new value for the item being modified.\n");
-
-                    int value = 0;
-                    status = ask_one_option(&value);
-                    if (status == -1)
-                    {
-                        clear_queue(&queue);
-                        return 1;
-                    }
-                    else if (status == 0)
-                    {
-                        clear_queue(&queue);
-                        return 0;
-                    }
-
-                    status = edit_queue_elem(&queue, index, value);
-
-                    if (status == -1)
-                    {
-                        printf("An error has occurred.\n\n");
-                        clear_queue(&queue);
-                        return 1;
-                    }
-                    else if (status == 0)
-                    {
-                        printf("Enter a valid index.\n\n");
-                    }
-
-                    // ПРОВЕРКИ НА 1 СПЕЦИАЛЬНО НЕТ ПОТОМУ ЧТО ВЫШЕ УЖЕ ОТРЕЗАЕТСЯ ПУСТАЯ ОЧЕРЕДЬ (не дает ее ввести) 
-                }
-
-                printf("New queue: ");
-                status = print_queue(&queue);
-
-                if (status == 0)
-                {
-                    printf("An error has occurred.\n\n");
-                    clear_queue(&queue);
-                    return 1;
-                }
-            }
-        }
-
-
-
-        printf("Select sorting:\n"
-            "1 - direct selection sorting.\n"
-            "2 - quicksort (Hoare).\n");
-
-        status = ask_two_options(1, 2, &number);
-
-        if (status == -1)
+        if (status <= 0)
         {
             clear_queue(&queue);
-            return 1;
-        }
-        else if (status == 0)
-        {
-            clear_queue(&queue);
-            return 0;
+            return (status < 0);
         }
 
-        if (number == 1)
-        {
-            status = sort_by_selection(&queue);
-        }
-        else
-        {
-            status = sort_by_hoare(&queue);
-        }
 
-        if (status == 0)
+        status = ask_and_sort(&queue);
+
+        if (status <= 0)
         {
-            printf("An error has occurred.\n\n");
             clear_queue(&queue);
-            return 1;
+            return (status < 0);
         }
 
 
@@ -343,13 +340,9 @@ int main()
 
         status = ask_two_options(0, 1, &keep_working);
 
-        if (status == -1)
+        if (status <= 0)
         {
-            return 1;
-        }
-        else if (status == 0)
-        {
-            return 0;
+            return (status < 0);
         }
 
     } while (keep_working);
