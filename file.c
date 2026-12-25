@@ -6,6 +6,45 @@
 #include "input.h"
 
 
+int count_lines (char *filename) // -1 - ошибка, все остальное количество строк
+{
+    if (filename == NULL)
+    {
+        return -1;
+    }
+
+    FILE *file = fopen(filename, "r");
+
+    if (file == NULL)
+    {
+        return -1;
+    }
+
+    int status = 0;
+    int count = 0;
+    char *line = read_dynamic_line(file, &status);
+
+    while (status == 0 && line != NULL)
+    {
+        free(line);
+        count = count + 1;
+        line = read_dynamic_line(file, &status);
+    }
+
+    if (fclose(file) == EOF)
+    {
+        return -1;
+    }
+
+    if (status == 1)
+    {
+        return -1;
+    }
+
+    return count;
+}
+
+
 static int read_queue_line(FILE *file, Queue *queue, int has_label) // 1 - успешно, 0 - ошибка
 {
     if (queue == NULL)
@@ -62,7 +101,7 @@ static int read_queue_line(FILE *file, Queue *queue, int has_label) // 1 - ус�
 }
 
 
-int save_queue_to_file(char *filename, Queue *queue, char *label, int should_append)
+int save_queue_to_file(char *filename, Queue *queue, char *label, int should_append) // 1 - успешно, 0 - ошибка
 {
     if (queue == NULL || filename == NULL || label == NULL)
     {
@@ -134,7 +173,7 @@ int save_queue_to_file(char *filename, Queue *queue, char *label, int should_app
 }
 
 
-int load_two_queues(char *filename, Queue *original, Queue *sorted)
+int load_two_queues(char *filename, Queue *original, Queue *sorted) // 1 - успешно, 0 - ошибка
 {
     if (filename == NULL || original == NULL || sorted == NULL)
     {
@@ -164,7 +203,7 @@ int load_two_queues(char *filename, Queue *original, Queue *sorted)
 }
 
 
-int load_one_queue(char *filename, Queue *queue)
+int load_one_queue(char *filename, Queue *queue, int has_label) // 1 - успешно, 0 - ошибка
 {
     if (filename == NULL || queue == NULL)
     {
@@ -180,7 +219,7 @@ int load_one_queue(char *filename, Queue *queue)
 
     clear_queue(queue);
 
-    if (!read_queue_line(file, queue, 0))
+    if (!read_queue_line(file, queue, has_label))
     {  
         clear_queue(queue);
         fclose(file);

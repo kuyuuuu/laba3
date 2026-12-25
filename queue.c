@@ -13,7 +13,7 @@ void init_queue(Queue *queue)
 }
 
 
-int is_queue_empty(Queue *queue)
+int is_queue_empty(Queue *queue) // 1 - да, 0 - нет
 {
     if (queue == NULL)
     {
@@ -29,7 +29,7 @@ int is_queue_empty(Queue *queue)
 }
 
 
-int add_to_queue(Queue *queue, int value)
+int add_to_queue(Queue *queue, int value) // 1 - успешно, 0 - ошибка
 {
     if (queue == NULL)
     {
@@ -61,7 +61,7 @@ int add_to_queue(Queue *queue, int value)
 }
 
 
-int remove_from_queue(Queue *queue, int *out_value)
+int remove_from_queue(Queue *queue, int *out_value) // 1 - успешно, 0 - ошибка
 {
     if (is_queue_empty(queue))
     {

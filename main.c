@@ -1,11 +1,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <limits.h>
+#include <string.h>
 #include "queue.h"
 #include "input.h"
 #include "file.h"
 #include "queue_utils.h"
 #include "sort.h"
+
+#define FILE_NAME "last_run.txt"
+
 
 static int ask_one_option(int *out_value) // 1 - успешно, 0 - EOF, -1 - ошибка
 {
@@ -266,88 +270,212 @@ static int ask_and_sort(Queue *queue) // 1 - успешно, 0 - EOF, -1 - ош�
 
 
 
-int main()
+
+int main(int argc, char *argv[])
 {
-    int keep_working = 0;
-
-    do
+    if (argc == 1)
     {
-        printf("If you want to enter a series of numbers, enter 1.\n"
-            "If you want to exit the program, enter 0.\n");
-        
-        int status = 0;
-        int number = 0;
-        
-        status = ask_two_options(0, 1, &number);
+        int keep_working = 0;
 
-        if (status <= 0)
+        do
         {
-            return (status < 0);
-        }
+            printf("If you want to enter a series of numbers, enter 1.\n"
+                "If you want to exit the program, enter 0.\n");
+            
+            int status = 0;
+            int number = 0;
+            
+            status = ask_two_options(0, 1, &number);
 
-        if (number == 0)
-        {
-            printf("You decided to quit.\n\n");
+            if (status <= 0)
+            {
+                return (status < 0);
+            }
+
+            if (number == 0)
+            {
+                printf("You decided to quit.\n\n");
+                return 0;
+            }
+
+
+            printf("Please enter a series of whole numbers separated by spaces.\n");
+
+            Queue queue;
+            init_queue(&queue);
+
+            status = ask_queue(&queue);
+
+            if (status <= 0)
+            {
+                clear_queue(&queue);
+                return (status < 0);
+            }
+
+
+            status = ask_edit_queue(&queue);
+
+            if (status <= 0)
+            {
+                clear_queue(&queue);
+                return (status < 0);
+            }
+
+
+            status = save_queue_to_file(FILE_NAME, &queue, "Original", 0);
+
+            if (status == 0)
+            {
+                clear_queue(&queue);
+                printf("An error has occurred.\n\n");
+                return 1;
+            }
+
+            
+            status = ask_and_sort(&queue);
+
+            if (status <= 0)
+            {
+                clear_queue(&queue);
+                return (status < 0);
+            }
+
+
+            status = save_queue_to_file(FILE_NAME, &queue, "Sorted", 1);
+
+            if (status == 0)
+            {
+                clear_queue(&queue);
+                printf("An error has occurred.\n\n");
+                return 1;
+            }
+
+
+            printf("Sorted queue: ");
+            status = print_queue(&queue);
+            clear_queue(&queue);
+
+            if (status == 0)
+            {
+                printf("An error has occurred.\n\n");
+                return 1;
+            }
+
+
+            printf("If you want to restart the program, enter 1.\n"
+                "If you want to exit the program, enter 0.\n");
+
+            status = ask_two_options(0, 1, &keep_working);
+
+            if (status <= 0)
+            {
+                return (status < 0);
+            }
+
+        } while (keep_working);
+
+        printf("You decided to quit.\n\n");
+
+        return 0;
+    }
+
+    if (argc == 3)
+    {
+        if (strcmp(argv[1], "--file") == 0 && argv[2][0] != '\0')
+        {   
+            int count = count_lines(argv[2]);
+
+            if (count == -1)
+            {
+                printf("An error has occurred.\n\n");
+                return 1;
+            } 
+
+            if (count == 0)
+            {
+                printf("The file is empty.\n\n");
+            }
+
+            if (count == 1)
+            {
+                int status = 0;
+
+                Queue queue;
+                init_queue(&queue);
+
+                status = load_one_queue(argv[2], &queue, 1);
+
+                if (status == 0)
+                {
+                    printf("An error has occurred.\n\n");
+                    return 1;
+                }
+
+                printf("Original: ");
+                status = print_queue(&queue);
+                clear_queue(&queue);
+
+                if (status == 0)
+                {
+                    printf("An error has occurred.\n\n");
+                    return 1;
+                }
+            }
+
+            if (count == 2)
+            {
+                int status = 0;
+
+                Queue original_queue;
+                init_queue(&original_queue);
+
+                Queue sorted_queue;
+                init_queue(&sorted_queue);
+
+                status = load_two_queues(argv[2], &original_queue, &sorted_queue);
+
+                if (status == 0) // обе очереди сами внутри чистятся
+                {
+                    printf("An error has occurred.\n\n"); 
+                    return 1;
+                }
+
+                printf("Original: ");
+                status = print_queue(&original_queue);
+                clear_queue(&original_queue);
+
+                if (status == 0)
+                {
+                    clear_queue(&sorted_queue);
+                    printf("An error has occurred.\n\n");
+                    return 1;
+                }
+
+                printf("Sorted: ");
+                status = print_queue(&sorted_queue);
+                clear_queue(&sorted_queue);
+
+                if (status == 0)
+                {
+                    printf("An error has occurred.\n\n");
+                    return 1;
+                }
+            }
+
+            if (count > 2)
+            {
+                printf("Incorrect file!\n\n");
+                return 1;
+            }
+
             return 0;
         }
+    }
 
 
-        printf("Please enter a series of whole numbers separated by spaces.\n");
-
-        Queue queue;
-        init_queue(&queue);
-
-        status = ask_queue(&queue);
-
-        if (status <= 0)
-        {
-            clear_queue(&queue);
-            return (status < 0);
-        }
-
-
-        status = ask_edit_queue(&queue);
-
-        if (status <= 0)
-        {
-            clear_queue(&queue);
-            return (status < 0);
-        }
-
-
-        status = ask_and_sort(&queue);
-
-        if (status <= 0)
-        {
-            clear_queue(&queue);
-            return (status < 0);
-        }
-
-
-        printf("Sorted queue: ");
-        status = print_queue(&queue);
-        clear_queue(&queue);
-
-        if (status == 0)
-        {
-            printf("An error has occurred.\n\n");
-            return 1;
-        }
-
-
-        printf("If you want to restart the program, enter 1.\n"
-            "If you want to exit the program, enter 0.\n");
-
-        status = ask_two_options(0, 1, &keep_working);
-
-        if (status <= 0)
-        {
-            return (status < 0);
-        }
-
-    } while (keep_working);
-
-    printf("You decided to quit.\n\n");
-
-    return 0;
+    printf("Error!\n"
+        "Please run the program in one of the following formats:\n"
+        "./laba3.exe --file <filename>\n"
+        "./laba3.exe\n\n");
+    return 1;
 }
