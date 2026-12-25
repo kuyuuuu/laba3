@@ -178,7 +178,7 @@ static int parse_next_int(char *line, size_t *position, int *out_number) //1 - �
     return 1;
 }
 
-int *parse_int_array(char *line, size_t *out_size, int *out_error) // 1 - ошибка, 0 - успешно
+int *parse_int_array(char *line, size_t *out_size, int *out_error) // 1 - ошибка ввода, 0 - успешно, -1 - ошибка памяти
 {
     if (out_error != NULL)
     {
@@ -194,7 +194,7 @@ int *parse_int_array(char *line, size_t *out_size, int *out_error) // 1 - оши
     {
         if (out_error != NULL)
         {
-            *out_error = 1;
+            *out_error = -1;
         }
         return NULL;
     }
@@ -231,7 +231,7 @@ int *parse_int_array(char *line, size_t *out_size, int *out_error) // 1 - оши
             {
                 if (out_error != NULL)
                 {
-                    *out_error = 1;
+                    *out_error = -1;
                 }
                 *out_size = 0;
                 free(out_line);

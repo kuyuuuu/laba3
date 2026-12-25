@@ -15,13 +15,11 @@ int print_queue(Queue *queue) // 1 - успешно, 0 - ошибка
     init_queue(&temporary_queue);
     int value = 0;
 
-    printf("Queue:");
-
     while (!is_queue_empty(queue))
     {
         remove_from_queue(queue, &value); // тут ошибки не может быть из-за условия цикла
 
-        printf(" %d", value);
+        printf("%d ", value);
 
         if (!add_to_queue(&temporary_queue, value))
         {
